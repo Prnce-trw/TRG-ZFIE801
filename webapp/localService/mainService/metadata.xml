@@ -1,0 +1,805 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="SAP__aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="SAP__capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="SAP__common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CORE',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Core.V1" Alias="SAP__core"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HIERARCHY',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Hierarchy.v1" Alias="SAP__hierarchy"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HTML5',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.HTML5.v1" Alias="SAP__HTML5"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="SAP__measures"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ODM',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.ODM.v1" Alias="SAP__ODM"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PDF',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.PDF.v1" Alias="SAP__PDF"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_SESSION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Session.v1" Alias="SAP__session"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_SUPPORT',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Support.v1" Alias="SAP__support"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="SAP__UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="SAP__validation"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema Namespace="com.sap.gateway.srvd.zsd_fie801_journalentry.v0001" Alias="SAP__self">
+            <Annotation Term="SAP__core.SchemaVersion" String="1.0.0"/>
+            <EntityType Name="ZC_FIE801_JOURNALENTRYType">
+                <Key>
+                    <PropertyRef Name="CompanyCode"/>
+                    <PropertyRef Name="FiscalYear"/>
+                    <PropertyRef Name="AccountingDocument"/>
+                </Key>
+                <Property Name="CompanyCode" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="FiscalYear" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="AccountingDocument" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="AccountingDocumentType" Type="Edm.String" Nullable="false" MaxLength="2"/>
+                <Property Name="DocumentDate" Type="Edm.Date"/>
+                <Property Name="PostingDate" Type="Edm.Date"/>
+                <Property Name="FiscalPeriod" Type="Edm.String" Nullable="false" MaxLength="3"/>
+                <Property Name="AccountingDocumentCreationDate" Type="Edm.Date"/>
+                <Property Name="CreationTime" Type="Edm.TimeOfDay" Nullable="false"/>
+                <Property Name="LastManualChangeDate" Type="Edm.Date"/>
+                <Property Name="LastAutomaticChangeDate" Type="Edm.Date"/>
+                <Property Name="LastChangeDate" Type="Edm.Date"/>
+                <Property Name="ExchangeRateDate" Type="Edm.Date"/>
+                <Property Name="AccountingDocCreatedByUser" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="TransactionCode" Type="Edm.String" Nullable="false" MaxLength="20"/>
+                <Property Name="IntercompanyTransaction" Type="Edm.String" Nullable="false" MaxLength="16"/>
+                <Property Name="DocumentReferenceID" Type="Edm.String" Nullable="false" MaxLength="16"/>
+                <Property Name="RecurringAccountingDocument" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="RecrrgJournalEntryCompanyCode" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="RecrrgJournalEntryFiscalYear" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="ReverseDocument" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="ReverseDocumentFiscalYear" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="AccountingDocumentHeaderText" Type="Edm.String" Nullable="false" MaxLength="25"/>
+                <Property Name="TransactionCurrency" Type="Edm.String" Nullable="false" MaxLength="5"/>
+                <Property Name="AbsoluteExchangeRate" Type="Edm.Decimal" Nullable="false" Precision="9" Scale="5"/>
+                <Property Name="ExchangeRateValue" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="8"/>
+                <Property Name="ExchRateIsIndirectQuotation" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="EffectiveExchangeRate" Type="Edm.Decimal" Nullable="false" Precision="12" Scale="5"/>
+                <Property Name="AccountingDocumentCategory" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="NetAmountIsPosted" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="JrnlEntryIsPostedToPrevPeriod" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="BusinessTransactionType" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="JrnlEntryBusinessTransType" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="BatchInputSession" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="ReferenceDocumentType" Type="Edm.String" Nullable="false" MaxLength="5"/>
+                <Property Name="OriginalReferenceDocument" Type="Edm.String" Nullable="false" MaxLength="20"/>
+                <Property Name="FinancialManagementArea" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="CompanyCodeCurrency" Type="Edm.String" Nullable="false" MaxLength="5"/>
+                <Property Name="AdditionalCurrency1" Type="Edm.String" Nullable="false" MaxLength="5"/>
+                <Property Name="AdditionalCurrency2" Type="Edm.String" Nullable="false" MaxLength="5"/>
+                <Property Name="ReversalIsPlanned" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="PlannedReversalDate" Type="Edm.Date"/>
+                <Property Name="TaxIsCalculatedAutomatically" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="AdditionalCurrency1Role" Type="Edm.String" Nullable="false" MaxLength="2"/>
+                <Property Name="AdditionalCurrency2Role" Type="Edm.String" Nullable="false" MaxLength="2"/>
+                <Property Name="TaxBaseAmountIsNetAmount" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="SourceCompanyCode" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="LogicalSystem" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="ReferenceDocumentLogicalSystem" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="TaxAbsoluteExchangeRate" Type="Edm.Decimal" Nullable="false" Precision="9" Scale="5"/>
+                <Property Name="TaxExchangeRateValue" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="8"/>
+                <Property Name="TaxExchRateIsIndirectQuotation" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="TaxEffectiveExchangeRate" Type="Edm.Decimal" Nullable="false" Precision="12" Scale="5"/>
+                <Property Name="CtryCrcyTxAbsoluteExchangeRate" Type="Edm.Decimal" Nullable="false" Precision="9" Scale="5"/>
+                <Property Name="CtryCrcyTaxEffctvExchangeRate" Type="Edm.Decimal" Nullable="false" Precision="12" Scale="5"/>
+                <Property Name="ReversalReason" Type="Edm.String" Nullable="false" MaxLength="2"/>
+                <Property Name="ParkedByUser" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="ParkingDate" Type="Edm.Date"/>
+                <Property Name="ParkingTime" Type="Edm.TimeOfDay" Nullable="false"/>
+                <Property Name="ParkingTransactionCode" Type="Edm.String" Nullable="false" MaxLength="20"/>
+                <Property Name="Branch" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="NmbrOfPages" Type="Edm.String" Nullable="false" MaxLength="3"/>
+                <Property Name="IsDiscountDocument" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="Reference1InDocumentHeader" Type="Edm.String" Nullable="false" MaxLength="20"/>
+                <Property Name="Reference2InDocumentHeader" Type="Edm.String" Nullable="false" MaxLength="20"/>
+                <Property Name="InvoiceReceiptDate" Type="Edm.Date"/>
+                <Property Name="Ledger" Type="Edm.String" Nullable="false" MaxLength="2"/>
+                <Property Name="LedgerGroup" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="AlternativeReferenceDocument" Type="Edm.String" Nullable="false" MaxLength="26"/>
+                <Property Name="TaxReportingDate" Type="Edm.Date"/>
+                <Property Name="TaxFulfillmentDate" Type="Edm.Date"/>
+                <Property Name="AccountingDocumentClass" Type="Edm.String" Nullable="false" MaxLength="6"/>
+                <Property Name="ExchangeRateType" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="MarketDataAbsoluteExchangeRate" Type="Edm.Decimal" Nullable="false" Precision="28" Scale="14"/>
+                <Property Name="MktDataEffectiveExchangeRate" Type="Edm.Decimal" Nullable="false" Precision="31" Scale="14"/>
+                <Property Name="SenderLogicalSystem" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="SenderCompanyCode" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="SenderAccountingDocument" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="SenderFiscalYear" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="ReversalReferenceDocumentCntxt" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="ReversalReferenceDocument" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="LatePaymentReason" Type="Edm.String" Nullable="false" MaxLength="2"/>
+                <Property Name="SalesDocumentCondition" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="IsReversal" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="IsReversed" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="GLBusinessTransactionGroup" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="CostAccountingValuationDate" Type="Edm.Date"/>
+                <Property Name="TaxCountry" Type="Edm.String" Nullable="false" MaxLength="3"/>
+                <Property Name="JournalEntryLastChangeDateTime" Type="Edm.DateTimeOffset"/>
+                <Property Name="JournalEntryIsSecondaryEntry" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="JournalEntryReprocessingStatus" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="JrnlEntryCntrySpecificRef1" Type="Edm.String" Nullable="false" MaxLength="80"/>
+                <Property Name="JrnlEntryCntrySpecificDate1" Type="Edm.Date"/>
+                <Property Name="JrnlEntryCntrySpecificRef2" Type="Edm.String" Nullable="false" MaxLength="25"/>
+                <Property Name="JrnlEntryCntrySpecificDate2" Type="Edm.Date"/>
+                <Property Name="JrnlEntryCntrySpecificRef3" Type="Edm.String" Nullable="false" MaxLength="25"/>
+                <Property Name="JrnlEntryCntrySpecificDate3" Type="Edm.Date"/>
+                <Property Name="JrnlEntryCntrySpecificRef4" Type="Edm.String" Nullable="false" MaxLength="50"/>
+                <Property Name="JrnlEntryCntrySpecificDate4" Type="Edm.Date"/>
+                <Property Name="JrnlEntryCntrySpecificRef5" Type="Edm.String" Nullable="false" MaxLength="50"/>
+                <Property Name="JrnlEntryCntrySpecificDate5" Type="Edm.Date"/>
+                <Property Name="JrnlEntryCntrySpecificBP1" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="JrnlEntryCntrySpecificBP2" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="WithholdingTaxReportingDate" Type="Edm.Date"/>
+                <Property Name="EntryViewPostingControl" Type="Edm.String" Nullable="false" MaxLength="1"/>
+            </EntityType>
+            <EntityContainer Name="Container">
+                <EntitySet Name="ZC_FIE801_JOURNALENTRY" EntityType="com.sap.gateway.srvd.zsd_fie801_journalentry.v0001.ZC_FIE801_JOURNALENTRYType"/>
+            </EntityContainer>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/CompanyCode">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>../../../../srvd_f4/sap/i_companycodestdvh/0001;ps='srvd-zsd_fie801_journalentry-0001';va='com.sap.gateway.srvd.zsd_fie801_journalentry.v0001.et-zc_fie801_journalentry.companycode'/$metadata</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.Label" String="Company Code"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/FiscalYear">
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+                <Annotation Term="SAP__common.Label" String="Fiscal Year"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/AccountingDocument">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Journal Entry"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=FARP_BELNR_D"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/AccountingDocumentType">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>../../../../srvd_f4/sap/i_accountingdocumenttypestdvh/0001;ps='srvd-zsd_fie801_journalentry-0001';va='com.sap.gateway.srvd.zsd_fie801_journalentry.v0001.et-zc_fie801_journalentry.accountingdocumenttype'/$metadata</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.Label" String="Journal Entry Type"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=FARP_BLART"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/FiscalPeriod">
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+                <Annotation Term="SAP__common.Label" String="Fiscal Period"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=FINS_FISCALPERIOD"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/TransactionCode">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Transaction Code"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=TCODE"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/IntercompanyTransaction">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Intercompany Transac"/>
+                <Annotation Term="SAP__common.Heading" String="Intercompany Transaction"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Intercompany Transaction Number"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/DocumentReferenceID">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Document Reference ID"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/RecurringAccountingDocument">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Recurring Journal Entry"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=FIS_RJET_ID"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/RecrrgJournalEntryCompanyCode">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Recurring Journal Entry Company Code"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/RecrrgJournalEntryFiscalYear">
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+                <Annotation Term="SAP__common.Label" String="Recurring Journal Entry Fiscal Year"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/ReverseDocument">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Reverse Document"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/ReverseDocumentFiscalYear">
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+                <Annotation Term="SAP__common.Label" String="Reverse Document Fiscal Year"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/TransactionCurrency">
+                <Annotation Term="SAP__common.IsCurrency"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Currency"/>
+                <Annotation Term="SAP__common.Heading" String="Crcy"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Currency Key"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=WAERS"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/AccountingDocumentCategory">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Journal Entry Category"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/BusinessTransactionType">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>../../../../srvd_f4/sap/i_bustranstypestdvh/0001;ps='srvd-zsd_fie801_journalentry-0001';va='com.sap.gateway.srvd.zsd_fie801_journalentry.v0001.et-zc_fie801_journalentry.businesstransactiontype'/$metadata</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.Label" String="Bus. Trans. Category"/>
+                <Annotation Term="SAP__common.Heading" String="BusTranCat"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Business Transaction Category"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=FINS_BTTYPE"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/JrnlEntryBusinessTransType">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Business Transaction Type of JE"/>
+                <Annotation Term="SAP__common.Heading" String="Business Transaction Type of Journal Entry"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Business Transaction Type of Journal Entry"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/BatchInputSession">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Batch Input Session"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/ReferenceDocumentType">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Reference Document Type"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/OriginalReferenceDocument">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Object Key"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Object key"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/FinancialManagementArea">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>../../../../srvd_f4/sap/i_finmgmtareastdvh/0001;ps='srvd-zsd_fie801_journalentry-0001';va='com.sap.gateway.srvd.zsd_fie801_journalentry.v0001.et-zc_fie801_journalentry.financialmanagementarea'/$metadata</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.Label" String="FM Area"/>
+                <Annotation Term="SAP__common.Heading" String="FMA"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Financial Management Area"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=FIKRS"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/CompanyCodeCurrency">
+                <Annotation Term="SAP__common.IsCurrency"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Company Code Currency"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/AdditionalCurrency1">
+                <Annotation Term="SAP__common.IsCurrency"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Additional Crcy 1"/>
+                <Annotation Term="SAP__common.Heading" String="Additional Currency 1"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Additional Currency 1"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/AdditionalCurrency2">
+                <Annotation Term="SAP__common.IsCurrency"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Additional Crcy 2"/>
+                <Annotation Term="SAP__common.Heading" String="Additional Currency 2"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Additional Currency 2"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/AdditionalCurrency1Role">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="LC2 Currency Type"/>
+                <Annotation Term="SAP__common.Heading" String="CT"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Currency Type of Second Local Currency"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/AdditionalCurrency2Role">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="LC3 Currency Type"/>
+                <Annotation Term="SAP__common.Heading" String="CT"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Currency Type of Third Local Currency"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/SourceCompanyCode">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Source Company Code"/>
+                <Annotation Term="SAP__common.Heading" String="SCCd"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/LogicalSystem">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Logical System"/>
+                <Annotation Term="SAP__common.Heading" String="Log.System"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=LOGSYSTEM"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/ReferenceDocumentLogicalSystem">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Ref. Doc. Lgcl Syst."/>
+                <Annotation Term="SAP__common.Heading" String="Reference Document Logical System"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Logical System of Reference Document"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/ReversalReason">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Reversal Reason"/>
+                <Annotation Term="SAP__common.Heading" String="Rev.Reas."/>
+                <Annotation Term="SAP__common.QuickInfo" String="Reason for Reversal or Inverse Posting"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=STGRD"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/ParkedByUser">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="JE Parked By"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Name of User Who Parked This Document"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/ParkingTransactionCode">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Parking Transaction Code"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/Branch">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Branch"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/NmbrOfPages">
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+                <Annotation Term="SAP__common.Label" String="Number of Pages"/>
+                <Annotation Term="SAP__common.Heading" String="Pages"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Number of pages of invoice"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/IsDiscountDocument">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="discount document"/>
+                <Annotation Term="SAP__common.Heading" String="dis. doc."/>
+                <Annotation Term="SAP__common.QuickInfo" String="Indicator: entry represents a discount document"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=J_1ADISC"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/Reference1InDocumentHeader">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Reference 1"/>
+                <Annotation Term="SAP__common.Heading" String="Reference 1 in Document Header"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Internal ID of Reference Key 1 in Document Header"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/Reference2InDocumentHeader">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Reference 2"/>
+                <Annotation Term="SAP__common.Heading" String="Reference 2 in Document Header"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Internal ID of Reference Key 2 in Document Header"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/Ledger">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>../../../../srvd_f4/sap/i_ledgerstdvh/0001;ps='srvd-zsd_fie801_journalentry-0001';va='com.sap.gateway.srvd.zsd_fie801_journalentry.v0001.et-zc_fie801_journalentry.ledger'/$metadata</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.Label" String="Ledger"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/LedgerGroup">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Ledger Group"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=FAGL_LDGRP"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/AlternativeReferenceDocument">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Alternative Reference Document"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/AccountingDocumentClass">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Acctg Document Class"/>
+                <Annotation Term="SAP__common.Heading" String="Accounting Document Class"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Accounting Document Class"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/ExchangeRateType">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Exchange Rate Type"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=KURST"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/SenderLogicalSystem">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Sender Logical System"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/SenderCompanyCode">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Sender CoCode"/>
+                <Annotation Term="SAP__common.Heading" String="SenderCCde"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Company Code in Sender System"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BUKRS_SENDER"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/SenderAccountingDocument">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Sender Journal Entry"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/SenderFiscalYear">
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+                <Annotation Term="SAP__common.Label" String="Fiscal Year in Sender System"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=FIS_GJAHR_SENDER_NO_CONV"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/ReversalReferenceDocumentCntxt">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Reversal Organizatns"/>
+                <Annotation Term="SAP__common.Heading" String="Rev. Org."/>
+                <Annotation Term="SAP__common.QuickInfo" String="Reversal: Reference Organizations of Document to Be Reversed"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/ReversalReferenceDocument">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Reversal Ref. No."/>
+                <Annotation Term="SAP__common.Heading" String="Rev. Ref."/>
+                <Annotation Term="SAP__common.QuickInfo" String="Reversal: Reference Document No. of Document to Be Reversed"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/LatePaymentReason">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Late Payment Reason"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/SalesDocumentCondition">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Sales Document Condition"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=FIS_KNUMV"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/GLBusinessTransactionGroup">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="GL Business Transaction Group"/>
+                <Annotation Term="SAP__common.QuickInfo" String="General Ledger Business Transaction Group"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/TaxCountry">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Tax Country/Region"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/JournalEntryReprocessingStatus">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Journal Entry Reprocessing Status"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/JrnlEntryCntrySpecificBP1">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Ctry/Reg. Specific Business Partner 1"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Country/Region specific Business Partner 1 in the Document"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/JrnlEntryCntrySpecificBP2">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Ctry/Reg. Specific Business Partner 2"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Country/Region Specific Business Partner 2 in the Document"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/EntryViewPostingControl">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Control Posting of Entry View"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType">
+                <Annotation Term="SAP__common.Label" String="FI: Journal Entry"/>
+                <Annotation Term="SAP__UI.LineItem">
+                    <Collection>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Value" Path="CompanyCode"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Value" Path="FiscalYear"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Value" Path="AccountingDocument"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Value" Path="AccountingDocumentType"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Value" Path="DocumentDate"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__UI.SelectionFields">
+                    <Collection>
+                        <PropertyPath>CompanyCode</PropertyPath>
+                        <PropertyPath>FiscalYear</PropertyPath>
+                        <PropertyPath>AccountingDocument</PropertyPath>
+                        <PropertyPath>AccountingDocumentType</PropertyPath>
+                        <PropertyPath>DocumentDate</PropertyPath>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ZC_FIE801_JOURNALENTRY">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.Container">
+                <Annotation Term="SAP__CodeList.CurrencyCodes">
+                    <Record>
+                        <PropertyValue Property="Url" String="../../../../default/iwbep/common/0001/$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="Currencies"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+                <Annotation Term="SAP__capabilities.FilterFunctions">
+                    <Collection>
+                        <String>eq</String>
+                        <String>ne</String>
+                        <String>gt</String>
+                        <String>ge</String>
+                        <String>lt</String>
+                        <String>le</String>
+                        <String>and</String>
+                        <String>or</String>
+                        <String>contains</String>
+                        <String>startswith</String>
+                        <String>endswith</String>
+                        <String>any</String>
+                        <String>all</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__support.TechnicalInfoLinks">
+                    <Record>
+                        <PropertyValue Property="Url" String="../../../../default/iwbep/common/0001/$metadata"/>
+                        <PropertyValue Property="FunctionImport" String="GetTechnicalInfoLinks"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.SupportedFormats">
+                    <Collection>
+                        <String>application/json</String>
+                        <String>application/pdf</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__PDF.Features">
+                    <Record>
+                        <PropertyValue Property="DocumentDescriptionReference" String="../../../../default/iwbep/common/0001/$metadata"/>
+                        <PropertyValue Property="DocumentDescriptionCollection" String="MyDocumentDescriptions"/>
+                        <PropertyValue Property="ArchiveFormat" Bool="true"/>
+                        <PropertyValue Property="Border" Bool="true"/>
+                        <PropertyValue Property="CoverPage" Bool="true"/>
+                        <PropertyValue Property="FitToPage" Bool="true"/>
+                        <PropertyValue Property="FontName" Bool="true"/>
+                        <PropertyValue Property="FontSize" Bool="true"/>
+                        <PropertyValue Property="HeaderFooter" Bool="true"/>
+                        <PropertyValue Property="IANATimezoneFormat" Bool="true"/>
+                        <PropertyValue Property="Margin" Bool="true"/>
+                        <PropertyValue Property="Padding" Bool="true"/>
+                        <PropertyValue Property="ResultSizeDefault" Int="20000"/>
+                        <PropertyValue Property="ResultSizeMaximum" Int="20000"/>
+                        <PropertyValue Property="Signature" Bool="true"/>
+                        <PropertyValue Property="TextDirectionLayout" Bool="true"/>
+                        <PropertyValue Property="Treeview" Bool="true"/>
+                        <PropertyValue Property="UploadToFileShare" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.KeyAsSegmentSupported"/>
+                <Annotation Term="SAP__capabilities.AsynchronousRequestsSupported"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/DocumentDate">
+                <Annotation Term="SAP__common.Label" String="Journal Entry Date"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/PostingDate">
+                <Annotation Term="SAP__common.Label" String="Posting Date"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/AccountingDocumentCreationDate">
+                <Annotation Term="SAP__common.Label" String="Entered On"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Accounting Document Entry Date"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=FARP_CPUDT"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/CreationTime">
+                <Annotation Term="SAP__common.Label" String="Creation Time"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/LastManualChangeDate">
+                <Annotation Term="SAP__common.Label" String="Manual Change Date"/>
+                <Annotation Term="SAP__common.Heading" String="Last Manual Change Date"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Calendar date of the last manual change in document"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/LastAutomaticChangeDate">
+                <Annotation Term="SAP__common.Label" String="Autom. Change Date"/>
+                <Annotation Term="SAP__common.Heading" String="Last Automatic Change Date"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Calendar date of the last automatic change in document"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/LastChangeDate">
+                <Annotation Term="SAP__common.Label" String="Last Change Date"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/ExchangeRateDate">
+                <Annotation Term="SAP__common.Label" String="Exchange Rate Date"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/AccountingDocCreatedByUser">
+                <Annotation Term="SAP__common.Label" String="Journal Entry Created By"/>
+                <Annotation Term="SAP__common.QuickInfo" String="User that created the journal entry"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/AccountingDocumentHeaderText">
+                <Annotation Term="SAP__common.Label" String="Document Header Text"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BKTXT"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/AbsoluteExchangeRate">
+                <Annotation Term="SAP__common.Label" String="Absolute Exchange Rate"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/ExchRateIsIndirectQuotation">
+                <Annotation Term="SAP__common.Label" String="Exchange Rate Is Indirect Quotation"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/EffectiveExchangeRate">
+                <Annotation Term="SAP__common.Label" String="Effective Exch. Rate"/>
+                <Annotation Term="SAP__common.Heading" String="Effective Exchange Rate"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Effective Exchange Rate"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/NetAmountIsPosted">
+                <Annotation Term="SAP__common.Label" String="Net Amount Is Posted"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=FIS_XNETB"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/JrnlEntryIsPostedToPrevPeriod">
+                <Annotation Term="SAP__common.Label" String="Journal Entry Is Posted To Prev. Period"/>
+                <Annotation Term="SAP__common.Heading" String="Journal Entry Is Posted To Previous Period"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Journal Entry Is Posted To Previous Period"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/ReversalIsPlanned">
+                <Annotation Term="SAP__common.Label" String="Reversal Is Planned"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Indicator: Reversal Is Planned for Document"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/PlannedReversalDate">
+                <Annotation Term="SAP__common.Label" String="Planned Reversal Dte"/>
+                <Annotation Term="SAP__common.Heading" String="Planned Reversal Date"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Planned Date for the Reversal Posting"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=FIS_STODT"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/TaxIsCalculatedAutomatically">
+                <Annotation Term="SAP__common.Label" String="Tax Is Automatically Calculated"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=FIS_XMWST"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/TaxBaseAmountIsNetAmount">
+                <Annotation Term="SAP__common.Label" String="Tax Base Amount is Net Amount"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=FIS_XMWSN"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/TaxAbsoluteExchangeRate">
+                <Annotation Term="SAP__common.Label" String="Absolute Tax Exchange Rate"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=FIS_ABSOLUTE_TXKRS_BKPF"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/TaxExchRateIsIndirectQuotation">
+                <Annotation Term="SAP__common.Label" String="Tax Exchange Rate Is Indirect Quotation"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/TaxEffectiveExchangeRate">
+                <Annotation Term="SAP__common.Label" String="Effective Tax Exchange Rate"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/CtryCrcyTxAbsoluteExchangeRate">
+                <Annotation Term="SAP__common.Label" String="Absolute Tax Exch. Rate in C/R Cur."/>
+                <Annotation Term="SAP__common.Heading" String="Absolute Tax Exchange Rate in Country/Region Currency"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Absolute Exch. Rate for Tax in Country/Region Cur."/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/CtryCrcyTaxEffctvExchangeRate">
+                <Annotation Term="SAP__common.Label" String="Effective Tax Exch. Rate in C/R Cur."/>
+                <Annotation Term="SAP__common.Heading" String="Effective Tax Exchange Rate in Country/Region Currency"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Effective Exch. Rate for Tax in Country/Region Cur."/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/ParkingDate">
+                <Annotation Term="SAP__common.Label" String="Parked On"/>
+                <Annotation Term="SAP__common.Heading" String="Parking Date"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Day of Parking of Accounting Document"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/ParkingTime">
+                <Annotation Term="SAP__common.Label" String="Time of Parking"/>
+                <Annotation Term="SAP__common.Heading" String="Time"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/InvoiceReceiptDate">
+                <Annotation Term="SAP__common.Label" String="Invoice Receipt Date"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=FIS_REINDAT"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/TaxReportingDate">
+                <Annotation Term="SAP__common.Label" String="Tax Reporting Date"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VATDATE"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/TaxFulfillmentDate">
+                <Annotation Term="SAP__common.Label" String="Tax Fulfill. Date"/>
+                <Annotation Term="SAP__common.Heading" String="TxFulfDte"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Tax Fulfillment Date"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=FOT_FULFILLDATE"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/MarketDataAbsoluteExchangeRate">
+                <Annotation Term="SAP__common.Label" String="Absolute Market Data Exch. Rate"/>
+                <Annotation Term="SAP__common.Heading" String="Absolute Market Data Exchange Rate"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Absolute Market Data Exchange Rate"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/MktDataEffectiveExchangeRate">
+                <Annotation Term="SAP__common.Label" String="Effective Market Data Exch. Rate"/>
+                <Annotation Term="SAP__common.Heading" String="Effective Market Data Exchange Rate"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Effective Market Data Exchange Rate"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/IsReversal">
+                <Annotation Term="SAP__common.Label" String="Is Reversing"/>
+                <Annotation Term="SAP__common.Heading" String="Rvrsng"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Indicator: Item is Reversing Another Item"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/IsReversed">
+                <Annotation Term="SAP__common.Label" String="Is Reversed"/>
+                <Annotation Term="SAP__common.Heading" String="Rvrsd"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Indicator: Item is Reversed"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/CostAccountingValuationDate">
+                <Annotation Term="SAP__common.Label" String="Valuation Date"/>
+                <Annotation Term="SAP__common.Heading" String="Val. Date"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Special Valuation Date for Cost  Accounting"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=CO_VALDT"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/JournalEntryLastChangeDateTime">
+                <Annotation Term="SAP__common.Label" String="Journal Entry Last Change Date Time"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/JournalEntryIsSecondaryEntry">
+                <Annotation Term="SAP__common.Label" String="Is Secondary Journal Entry"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Journal Entry Is Secondary Entry"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/JrnlEntryCntrySpecificRef1">
+                <Annotation Term="SAP__common.Label" String="Country/Region Specific Reference 1"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Country/Region Specific Reference 1 in the Document"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/JrnlEntryCntrySpecificDate1">
+                <Annotation Term="SAP__common.Label" String="Country/Region Specific Date 1"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Country/Region Specific Date 1 in the Document"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/JrnlEntryCntrySpecificRef2">
+                <Annotation Term="SAP__common.Label" String="Country/Region Specific Reference 2"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Country/Region Specific Reference 2 in the Document"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/JrnlEntryCntrySpecificDate2">
+                <Annotation Term="SAP__common.Label" String="Country/Region Specific Date 2"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Country/Region Specific Date 2 in the Document"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/JrnlEntryCntrySpecificRef3">
+                <Annotation Term="SAP__common.Label" String="Country/Region Specific Reference 3"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Country/Region Specific Reference 3 in the Document"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/JrnlEntryCntrySpecificDate3">
+                <Annotation Term="SAP__common.Label" String="Country/Region Specific Date 3"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Country/Region Specific Date 3 in the Document"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/JrnlEntryCntrySpecificRef4">
+                <Annotation Term="SAP__common.Label" String="Country/Region Specific Reference 4"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Country/Region Specific Reference 4 in the Document"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/JrnlEntryCntrySpecificDate4">
+                <Annotation Term="SAP__common.Label" String="Country/Region Specific Date 4"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Country/Region Specific Date 4 in the Document"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/JrnlEntryCntrySpecificRef5">
+                <Annotation Term="SAP__common.Label" String="Country/Region Specific Reference 5"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Country/Region Specific Reference 5 in the Document"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/JrnlEntryCntrySpecificDate5">
+                <Annotation Term="SAP__common.Label" String="Country/Region Specific Date 5"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Country/Region Specific Date 5 in the Document"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_FIE801_JOURNALENTRYType/WithholdingTaxReportingDate">
+                <Annotation Term="SAP__common.Label" String="Wtax Reporting Date"/>
+                <Annotation Term="SAP__common.Heading" String="Withholding Tax Reporting Date"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Withholding Tax Reporting Date"/>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
